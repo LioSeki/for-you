@@ -52,6 +52,49 @@ button:hover {
   font-weight: bold;
   font-size: 26px;
 }
+	  .queue-box {
+  margin-top: 24px;
+  padding: 16px 24px;
+  border: 1px solid #333;
+  background-color: #141414;
+  text-align: center;
+  min-width: 280px;
+}
+
+.queue-status {
+  font-size: 13px;
+  color: #a0a0a0;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background-color: #d90429;
+  border-radius: 50%;
+  animation: blink 1.2s infinite;
+}
+
+.queue-number {
+  font-size: 16px;
+  color: #f5f5f5;
+}
+
+.queue-number span {
+  color: #d90429;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+	  
   </style>
 </head>
 
@@ -63,6 +106,15 @@ button:hover {
 	</div>
 	<br>
 	<p>Твой Назёка!❤️</p>
+	<div class="queue-box">
+  <div class="queue-status">
+    <span class="dot"></span> Подключение к Пепеленду...
+  </div>
+  <div class="queue-number">
+    Позиция в очереди: <span>777</span>
+  </div>
+	</div>
+	
 
 	<div class="timer">
   	<span id="days">0</span> дн.
