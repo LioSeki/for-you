@@ -9,8 +9,9 @@ const prizes = [
   },
   {
     day: 8,
-    title: "Любимый кофе",
-    text: "Сегодня любой твой любимый напиток — с меня!"
+    title: "Помнишь тот день?",
+    image: "gifts/lenin.png",
+    text: "Я как Ленин, но мне 13. Я как маленький Ленин. Я очень быстрый и накачанный, как Ленин. У меня Ленина волосы, мышцы, пресс, как у Ленина, и вообще я уже устал от этой суеты, но при этом готов к революции на перемене."
   },
   {
     day: 9,
@@ -161,7 +162,7 @@ prizes.forEach((prize) => {
   if (isOpened) {
     hintText = "открыто ✓";
   } else if (!isUnlocked) {
-    hintText = `🔒 ${prize.day} дек.`;
+    hintText = `${prize.day} дек.`;
   }
 
   card.innerHTML = `
@@ -170,23 +171,20 @@ prizes.forEach((prize) => {
   `;
 
     card.addEventListener("click", () => {
-    // 1. Если день ещё закрыт — прячем картинку и кнопку от прошлых кликов!
     if (!isUnlocked) {
-      modalDay.textContent = "🔒 Закрыто";
-      modalTitle.textContent = "Рано подглядывать!";
-      modalText.textContent = `Этот сюрприз откроется ${prize.day} декабря.`;
+      modalDay.textContent = "Не открыто";
+      modalTitle.textContent = "Время ещё не пришло!";
+      modalText.textContent = `Жди ${prize.day} декабря, любовь`;
       modalImage.style.display = "none";
       modalBtn.style.display = "none";
       modal.classList.add("open");
       return;
     }
 
-    // 2. Заполняем текст подарка
     modalDay.textContent = `День ${prize.day}`;
     modalTitle.textContent = prize.title;
     modalText.textContent = prize.text;
 
-    // 3. Есть ли у этого дня картинка?
     if (prize.image) {
       modalImage.src = prize.image;
       modalImage.style.display = "block";
@@ -194,7 +192,6 @@ prizes.forEach((prize) => {
       modalImage.style.display = "none";
     }
 
-    // 4. Есть ли у этого дня файл или ссылка?
     if (prize.link) {
       modalBtn.href = prize.link;
       modalBtn.textContent = prize.btnText || "Открыть подарок";
@@ -202,11 +199,11 @@ prizes.forEach((prize) => {
 
         if (prize.download) {
             modalBtn.setAttribute("download", "");
-            modalBtn.removeAttribute("target"); // не открывать пустую вкладку при скачивании
+            modalBtn.removeAttribute("target");
       } 
         else {
             modalBtn.removeAttribute("download");
-            modalBtn.setAttribute("target", "_blank"); // открывать обычные сайты в новой вкладке
+            modalBtn.setAttribute("target", "_blank");
       }
     } else {
       modalBtn.style.display = "none";
