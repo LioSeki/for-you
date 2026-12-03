@@ -1,0 +1,195 @@
+:root{
+    --bg: #0a0a0a;
+    --card-bg: #141418;
+    --white: #fafafa;
+    --gray: #8e8e93;
+    --border: #27272a;
+    --turquoise: #075046;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  padding: 48px 24px;
+  max-width: 1000px;
+  margin: 0 auto; 
+}
+
+.header {
+  margin-bottom: 40px;
+}
+
+.header h1 {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.accent {
+  color: var(--turquoise);
+}
+
+.header p {
+  color: var(--gray);
+  font-size: 18px;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  height: 180px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.card:hover {
+  border-color: var(--turquoise);
+  transform: translateY(-4px);
+}
+
+.day {
+  font-size: 42px;
+  font-weight: 800;
+}
+
+.hint {
+  font-size: 14px;
+  color: var(--gray);
+  transition: 0.25s ease;
+}
+
+.card:hover .hint {
+  color: var(--turquoise);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-box {
+  position: relative;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--turquoise);
+  border-radius: 20px;
+  padding: 32px 28px;
+  max-width: 440px;
+  width: 100%;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--white);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  border-color: var(--turquoise);
+  color: var(--turquoise);
+}
+
+.modal-day {
+  display: inline-block;
+  background-color: var(--turquoise);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.modal-title {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.modal-text {
+  color: var(--gray);
+  line-height: 1.6;
+}
+
+.modal-image {
+  display: none;
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  background-color: var(--bg);
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.modal-btn {
+  display: none;
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px 20px;
+  background-color: var(--turquoise);
+  color: var(--white);
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 12px;
+  transition: 0.2s ease;
+}
+
+.modal-btn:hover {
+  opacity: 0.85;
+}
+
+.card.locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.card.opened {
+  border-color: var(--turquoise);
+  background-color: #ffffff;
+  color: #0a0a0a;
+}
+
+.card.opened .hint {
+  color: var(--turquoise);
+  font-weight: 700;
+}

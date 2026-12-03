@@ -1,123 +1,34 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Наш месяц</title>
-
-  <style>
-body {
-  background-color: #0d0d0d;
-  color: #f5f5f5;
-  font-family: sans-serif;
-  
-  display: flex;
-flex-direction: column; 
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  margin: 0;
-}
-
-.card {
-  text-align: center;
-  padding: 40px;
-  border: 1px solid #333;
-  max-width: 400px;
-}
-
-button {
-  background-color: #d90429;
-  color: white;
-  border: none;
-  padding: 12px 24px;
-  font-size: 16px;
-  cursor: pointer;
-  transition: 0.2s; 
-}
-
-button:hover {
-  background-color: #ef233c;
-  transform: scale(1.05);
-}
-.timer {
-  font-size: 20px;
-  letter-spacing: 1px;
-  margin: 20px 0;
-  color: #a0a0a0;
-}
-
-.timer span {
-  color: #d90429; 
-  font-weight: bold;
-  font-size: 26px;
-}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>for-you</title>
 </head>
-
 <body>
-	<div class="card">
-	  <h1><i>С первым месяцем!</i></h1>
- 	 <p id="message">Нажми на кнопку ниже</p>
- 	 <button id="btn">Узнать, что о тебе думают</button>
-	</div>
-	<br>
-	<p>Твой Назёка!❤️</p>
+    <header class="header">
+        <h1>Адвент!</h1>
+        <p>Я очень люблю тебя, моя дорогая!</p>
+    </header>
 
-	<div class="timer">
-  	<span id="days">0</span> дн.
-  	<span id="hours">00</span> ч.
- 	 <span id="minutes">00</span> мин.
-  	<span id="seconds">00</span> сек.
-	</div>
-  <script>
-const textElement = document.getElementById('message');
-const button = document.getElementById('btn');
+    <main class="calendar" id="calendar">
+        
+    </main>
 
-const phrases = [
-  "С тобой все вечера становятся лучше",
-  "Спасибо за все наши ночные переписки",
-  "Ты невероятно смешно шутишь",
-  "Ты моя любовь",
-  "Давай будем знать только друг друга",
-  "Спасибо, что рядом",
-  "Очень люблю тебя",
-  "Ты невероятно смешно шутишь",
-  "Рад, что мы тогда познакомились."
-];
+    <div class="modal-overlay" id="modal">
+        <div class="modal-box">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <span class="modal-day" id="modal-day"></span>
 
-button.addEventListener('click', () => {
+            <img class="modal-image" id="modal-image" src="" alt="Подарок">
 
-  const randomIndex = Math.floor(Math.random() * phrases.length);
-  
+            <h2 class="modal-title" id="modal-title"></h2>
+            <p class="modal-text" id="modal-text"></p>
 
-  textElement.textContent = phrases[randomIndex];
-});
-
-
-
-const startDate = new Date('2026-11-01T18:00:00');
-
-function updateTimer() {
-  const now = new Date();
-  const diff = now - startDate;
-
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
-  const seconds = Math.floor((diff / 1000) % 60);
-
-  document.getElementById('days').textContent = days;
-  document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-  document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-  document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
-}
-
-updateTimer();
-
-
-setInterval(updateTimer, 1000);
-  </script>
-
+            <a class="modal-btn" id="modal-btn" href="#" target="_blank">Скачать подарок</a>
+        </div>
+    </div>
+    <script src="script.js"></script>
 </body>
 </html>
