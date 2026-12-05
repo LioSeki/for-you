@@ -1,6 +1,6 @@
 const prizes = [
   {
-    day: 7,
+    day: 5,
     title: "Скин специально для тебя!",
     image: "gifts/kessev-scr.png",
     link: "gifts/kessev.png",
