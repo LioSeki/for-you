@@ -4,7 +4,7 @@ const prizes = [
     title: "Скин специально для тебя!",
     image: "gifts/kessev-scr.png",
     link: "gifts/kessev.png",
-    btnText: "Скачать скин (.png)",
+    btnText: "Скачать скин",
     download: true
   },
   {
@@ -15,13 +15,20 @@ const prizes = [
   },
   {
     day: 9,
-    title: "Киновечер",
-    text: "Вечером смотрим любой фильм, который выберешь ты."
+    title: "Парные аватарки",
+    images: [
+      "gifts/p1.png",
+      "gifts/p2.png",
+      "gifts/p3.png",
+      "gifts/p4.png"
+    ],
+    text: "Я подобрал нам парные авы, давай их поставим?"
   },
   {
     day: 10,
-    title: "Любимый кофе",
-    text: "Сегодня любой твой любимый напиток — с меня!"
+    title: "Старый дом!",
+    image: "gifts/geoda.png",
+    text: "По-моему геода упала прямо в озеро(МП1, наша территория)"
   },
   {
     day: 11,
@@ -132,12 +139,39 @@ const prizes = [
 
 const calendar = document.getElementById("calendar");
 const modal = document.getElementById("modal");
+const modalBox = modal.querySelector(".modal-box");
 const modalClose = document.getElementById("modal-close");
 const modalDay = document.getElementById("modal-day");
 const modalTitle = document.getElementById("modal-title");
 const modalText = document.getElementById("modal-text");
 const modalImage = document.getElementById("modal-image");
+const modalGallery = document.getElementById("modal-gallery");
 const modalBtn = document.getElementById("modal-btn");
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const lightboxClose = document.getElementById("lightbox-close");
+
+function openLightbox(src) {
+  lightboxImg.src = src;
+  lightbox.classList.add("open");
+}
+
+function closeLightbox() {
+  lightbox.classList.remove("open");
+}
+
+modalImage.addEventListener("click", () => {
+  if (modalImage.src) openLightbox(modalImage.src);
+});
+
+lightboxClose.addEventListener("click", closeLightbox);
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) closeLightbox();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeLightbox();
+});
 
 const now = new Date();
 const currentDay = now.getDate();
@@ -172,10 +206,12 @@ prizes.forEach((prize) => {
 
     card.addEventListener("click", () => {
     if (!isUnlocked) {
+      modalBox.classList.remove("wide");
       modalDay.textContent = "Не открыто";
       modalTitle.textContent = "Время ещё не пришло!";
       modalText.textContent = `Жди ${prize.day} декабря, любовь`;
       modalImage.style.display = "none";
+      modalGallery.style.display = "none";
       modalBtn.style.display = "none";
       modal.classList.add("open");
       return;
@@ -183,13 +219,44 @@ prizes.forEach((prize) => {
 
     modalDay.textContent = `День ${prize.day}`;
     modalTitle.textContent = prize.title;
-    modalText.textContent = prize.text;
+    modalText.textContent = prize.text || "";
 
     if (prize.image) {
       modalImage.src = prize.image;
       modalImage.style.display = "block";
     } else {
       modalImage.style.display = "none";
+    }
+
+    if (prize.images) {
+      modalBox.classList.add("wide");
+      modalGallery.innerHTML = "";
+      prize.images.forEach((imgPath, index) => {
+        const item = document.createElement("div");
+        item.className = "gallery-item";
+
+        const img = document.createElement("img");
+        img.src = imgPath;
+        img.alt = `Вариант ${index + 1}`;
+        img.addEventListener("click", () => openLightbox(imgPath));
+
+        const downloadBtn = document.createElement("a");
+        downloadBtn.className = "gallery-download";
+        downloadBtn.href = imgPath;
+        downloadBtn.setAttribute("download", `avatar-${index + 1}.png`);
+        if (window.location.protocol === "file:") {
+          downloadBtn.setAttribute("target", "_blank");
+        }
+        downloadBtn.textContent = `Скачать #${index + 1}`;
+
+        item.appendChild(img);
+        item.appendChild(downloadBtn);
+        modalGallery.appendChild(item);
+      });
+      modalGallery.style.display = "grid";
+    } else {
+      modalBox.classList.remove("wide");
+      modalGallery.style.display = "none";
     }
 
     if (prize.link) {
