@@ -38,8 +38,9 @@ const prizes = [
   },
   {
     day: 12,
-    title: "Любимый кофе",
-    text: "Сегодня любой твой любимый напиток — с меня!"
+    title: "НЕ СМЕЙСЯ ПОЖАЛУЙСТА",
+    image: "gifts/kiraivietnamlimon.png",
+    text: "Я ЛЮБЛЮ НАШУ СЕМЬЮ"
   },
   {
     day: 13,
