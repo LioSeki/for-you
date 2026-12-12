@@ -44,8 +44,8 @@ const prizes = [
   },
   {
     day: 13,
-    title: "Любимый кофе",
-    text: "Сегодня любой твой любимый напиток — с меня!"
+    title: "РЕШАААЙ МАТЕМАТИКУ",
+    image: "gifts/Reshai.png"
   },
   {
     day: 14,
