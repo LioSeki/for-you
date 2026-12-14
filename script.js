@@ -59,8 +59,9 @@ const prizes = [
   
   {
     day: 15,
-    title: "Любимый кофе",
-    text: "Сегодня любой твой любимый напиток — с меня!"
+    title: "Это мы",
+    link: "https://open.spotify.com/track/6Z0b2L6rzp3FYyTRnUmCOk?si=AgdGyaI_RbSCiJOPRfQXTg",
+    btnText: "Spotify",
   },
   {
     day: 16,
