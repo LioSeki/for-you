@@ -71,13 +71,13 @@ const prizes = [
   },
   {
     day: 17,
-    title: "Б I N G O",
-    image: "gifts/bin.png"
+    title: "Бжчдыджыщысь",
+    text: "С меня желание я хламидиозик"
   },
   {
     day: 18,
-    title: "Любимый кофе",
-    text: "Сегодня любой твой любимый напиток — с меня!"
+    title: "б i n g o",
+    image: "gifts/bin.png"
   },
   {
     day: 19,
