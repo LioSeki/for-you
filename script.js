@@ -71,8 +71,8 @@ const prizes = [
   },
   {
     day: 17,
-    title: "Бжчдыджыщысь",
-    text: "С меня желание я хламидиозик"
+    title: "Б I N G O",
+    image: "gifts/bin.png"
   },
   {
     day: 18,
