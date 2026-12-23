@@ -102,7 +102,7 @@ const prizes = [
   {
     day: 23,
     title: "Kroooooooool",
-    image: "gifts/krol.jng"
+    image: "gifts/krol.jpg"
   },
   {
     day: 24,
