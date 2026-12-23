@@ -101,13 +101,13 @@ const prizes = [
   },
   {
     day: 23,
-    title: "Загляни в",
-    text: " ОЗОН!!!!!!!!!!(Скину)"
+    title: "Kroooooooool",
+    image: "gifts/krol.jng"
   },
   {
     day: 24,
-    title: "Kroooooooool",
-    image: "gifts/krol.jng"
+    title: "Загляни в",
+    text: " ОЗОН!!!!!!!!!!(Скину)"
   },
   {
     day: 25,
