@@ -106,8 +106,8 @@ const prizes = [
   },
   {
     day: 24,
-    title: "Любимый кофе",
-    text: "Сегодня любой твой любимый напиток — с меня!"
+    title: "Kroooooooool",
+    image: "gifts/krol.jng"
   },
   {
     day: 25,
