@@ -121,8 +121,11 @@ const prizes = [
   },
   {
     day: 27,
-    title: "Любимый кофе",
-    text: "Сегодня любой твой любимый напиток — с меня!"
+    title: "Парные описания",
+    images: [
+      "gifts/one.jpg",
+      "gifts/two.fpg"
+    ],
   },
   {
     day: 28,
