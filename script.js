@@ -124,7 +124,7 @@ const prizes = [
     title: "Парные описания",
     images: [
       "gifts/one.jpg",
-      "gifts/two.fpg"
+      "gifts/two.jpg"
     ],
   },
   {
