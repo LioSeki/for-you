@@ -135,7 +135,7 @@ const prizes = [
   {
     day: 29,
     title: "Помнишь да мы милые такеи",
-    image: "mi.jpg"
+    image: "gifts/mi.jpg"
   },
   {
     day: 30,
